@@ -1,0 +1,608 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f3eeff;
+  --color-brand-100: #e8deff;
+  --color-brand-200: #d4c4ff;
+  --color-brand-400: #7c3aed;
+  --color-brand-500: #4f11ff;
+  --color-brand-600: #430ee0;
+  --color-brand-700: #380cc2;
+
+  --color-surface-50: #f8f7ff;
+  --color-surface-100: #f1effe;
+  --color-surface-900: #1a1635;
+
+  --color-accent-teal: #0d9488;
+  --color-accent-periwinkle: #818cf8;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --shadow-merchant-card:
+    0 1px 2px rgba(26, 22, 53, 0.04),
+    0 8px 24px rgba(79, 17, 255, 0.06),
+    0 24px 48px rgba(26, 22, 53, 0.04);
+  --shadow-merchant-btn:
+    0 1px 2px rgba(26, 22, 53, 0.06),
+    0 4px 16px rgba(79, 17, 255, 0.22);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    background-color: #f5f3ff;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-surface-900);
+    background-color: #f5f3ff;
+    overflow-x: clip;
+  }
+
+  #root {
+    min-height: 100svh;
+    background-color: #f5f3ff;
+  }
+}
+
+@layer components {
+  .merchant-auth {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: #f5f3ff;
+    background-image:
+      radial-gradient(
+        ellipse 90% 70% at 0% 0%,
+        rgba(79, 17, 255, 0.09),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 70% 60% at 100% 0%,
+        rgba(129, 140, 248, 0.1),
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse 80% 70% at 100% 100%,
+        rgba(13, 148, 136, 0.05),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 0% 100%,
+        rgba(167, 139, 250, 0.08),
+        transparent 50%
+      ),
+      linear-gradient(165deg, #f5f3ff 0%, #f8f7ff 50%, #f5f3ff 100%);
+  }
+
+  .merchant-auth-orb {
+    pointer-events: none;
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(64px);
+    opacity: 0.55;
+  }
+
+  .merchant-auth-orb-1 {
+    top: -5rem;
+    left: -4rem;
+    width: 18rem;
+    height: 18rem;
+    background: rgba(79, 17, 255, 0.14);
+  }
+
+  .merchant-auth-orb-2 {
+    top: 20%;
+    right: -4rem;
+    width: 20rem;
+    height: 20rem;
+    background: rgba(129, 140, 248, 0.12);
+  }
+
+  .merchant-auth-orb-3 {
+    bottom: -3rem;
+    left: 15%;
+    width: 16rem;
+    height: 16rem;
+    background: rgba(13, 148, 136, 0.08);
+  }
+
+  .merchant-glass-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 1px 0 rgba(79, 17, 255, 0.04);
+  }
+
+  .merchant-card {
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: var(--shadow-merchant-card);
+  }
+
+  .merchant-card h1 {
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .merchant-progress-track {
+    height: 0.375rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.22);
+    box-shadow: inset 0 1px 2px rgba(26, 22, 53, 0.06);
+  }
+
+  .merchant-progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #4f11ff 0%, #6366f1 55%, #7c3aed 100%);
+    box-shadow: 0 0 12px rgba(79, 17, 255, 0.35);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .merchant-label {
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #334155;
+  }
+
+  .merchant-input {
+    width: 100%;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.72);
+    padding: 0.875rem 1rem;
+    font-size: 0.9375rem;
+    color: #0f172a;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+    box-shadow: inset 0 1px 2px rgba(26, 22, 53, 0.03);
+  }
+
+  .merchant-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .merchant-input:hover {
+    border-color: rgba(148, 163, 184, 0.5);
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  .merchant-input:focus {
+    border-color: rgba(79, 17, 255, 0.55);
+    background: #fff;
+    box-shadow:
+      0 0 0 3px rgba(79, 17, 255, 0.12),
+      inset 0 1px 2px rgba(26, 22, 53, 0.03);
+  }
+
+  .merchant-input-group {
+    display: flex;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 1px 2px rgba(26, 22, 53, 0.03);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .merchant-input-group:focus-within {
+    border-color: rgba(79, 17, 255, 0.55);
+    background: #fff;
+    box-shadow:
+      0 0 0 3px rgba(79, 17, 255, 0.12),
+      inset 0 1px 2px rgba(26, 22, 53, 0.03);
+  }
+
+  .merchant-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.875rem;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #4f11ff 0%, #5b21f6 50%, #6366f1 100%);
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
+    box-shadow: var(--shadow-merchant-btn);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.2s ease,
+      filter 0.2s ease;
+  }
+
+  .merchant-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+    box-shadow:
+      0 2px 4px rgba(26, 22, 53, 0.08),
+      0 8px 24px rgba(79, 17, 255, 0.32);
+  }
+
+  .merchant-btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .merchant-btn-primary:focus-visible {
+    outline: 2px solid #4f11ff;
+    outline-offset: 2px;
+  }
+
+  .merchant-btn-primary:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+  }
+
+  .merchant-btn-secondary {
+    border-radius: 0.875rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: rgba(255, 255, 255, 0.75);
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #4f11ff;
+    backdrop-filter: blur(8px);
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .merchant-btn-secondary:hover {
+    border-color: rgba(79, 17, 255, 0.25);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 8px rgba(79, 17, 255, 0.08);
+  }
+
+  .merchant-btn-secondary:focus-visible {
+    outline: 2px solid #4f11ff;
+    outline-offset: 2px;
+  }
+
+  .merchant-info-banner {
+    display: flex;
+    gap: 0.75rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(79, 17, 255, 0.12);
+    background: linear-gradient(
+      135deg,
+      rgba(79, 17, 255, 0.06) 0%,
+      rgba(129, 140, 248, 0.08) 100%
+    );
+    padding: 1rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .merchant-tile {
+    border-radius: 0.875rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.65);
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  .merchant-tile:hover {
+    border-color: rgba(148, 163, 184, 0.55);
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .merchant-tile-selected {
+    border-color: rgba(79, 17, 255, 0.45);
+    background: linear-gradient(
+      145deg,
+      rgba(79, 17, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.9) 100%
+    );
+    box-shadow:
+      0 0 0 1px rgba(79, 17, 255, 0.08),
+      0 4px 12px rgba(79, 17, 255, 0.1);
+  }
+
+  .merchant-footer-text {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: rgba(51, 65, 85, 0.65);
+  }
+
+  .quria-mascot-rail {
+    pointer-events: none;
+    position: fixed;
+    top: 4.25rem;
+    right: 0;
+    left: 0;
+    z-index: 35;
+    display: none;
+    height: 2.75rem;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .quria-mascot-rail {
+      display: block;
+    }
+  }
+
+  .quria-mascot-rail-inner {
+    position: relative;
+    height: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(79, 17, 255, 0.08);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(243, 238, 255, 0.45) 50%,
+      rgba(255, 255, 255, 0.55) 100%
+    );
+    backdrop-filter: blur(10px);
+  }
+
+  .quria-mascot-rail-meta {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transform: translateY(-50%);
+  }
+
+  .quria-mascot-rail-badge {
+    border-radius: 9999px;
+    background: rgba(79, 17, 255, 0.1);
+    padding: 0.15rem 0.55rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #4f11ff;
+    text-transform: uppercase;
+  }
+
+  .quria-mascot-rail-divider {
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 9999px;
+    background: rgba(79, 17, 255, 0.35);
+  }
+
+  .quria-mascot-rail-sub {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: rgba(51, 65, 85, 0.65);
+  }
+
+  .quria-mascot-ticker-viewport {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    left: 13.5rem;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 8%,
+      #000 92%,
+      transparent 100%
+    );
+    transform: translateY(-50%);
+  }
+
+  .quria-mascot-ticker {
+    display: flex;
+    width: max-content;
+    gap: 1.25rem;
+    animation: quria-service-ticker 28s linear infinite;
+  }
+
+  .quria-mascot-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: rgba(51, 65, 85, 0.72);
+  }
+
+  .quria-mascot-ticker-dot {
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #4f11ff, #0d9488);
+  }
+
+  .quria-mascot-walker {
+    position: absolute;
+    top: 50%;
+    width: 2.75rem;
+    animation: quria-mascot-horizontal 20s ease-in-out infinite;
+    will-change: left, transform;
+  }
+
+  .quria-mascot-body {
+    display: block;
+    width: 2.75rem;
+    height: auto;
+    filter: drop-shadow(0 4px 10px rgba(79, 17, 255, 0.16));
+    animation: quria-mascot-bob 0.5s ease-in-out infinite;
+  }
+
+  .quria-mascot-shadow {
+    position: absolute;
+    bottom: -0.2rem;
+    left: 50%;
+    width: 1.6rem;
+    height: 0.35rem;
+    border-radius: 9999px;
+    background: rgba(79, 17, 255, 0.14);
+    transform: translateX(-50%);
+    animation: quria-mascot-shadow 0.5s ease-in-out infinite;
+  }
+
+  .quria-mascot-legs {
+    transform-origin: 26px 44px;
+    animation: quria-mascot-step 0.5s ease-in-out infinite;
+  }
+
+  .quria-mascot-package {
+    transform-origin: 40px 34px;
+    animation: quria-mascot-package-bounce 0.9s ease-in-out infinite;
+  }
+
+  .quria-mascot-tail {
+    transform-origin: 10px 24px;
+    animation: quria-mascot-tail 1s ease-in-out infinite;
+  }
+
+  .quria-mascot-tail-tip {
+    animation: quria-mascot-tail-tip 1s ease-in-out infinite;
+  }
+
+  @keyframes quria-mascot-horizontal {
+    0% {
+      left: 0.5rem;
+      transform: translateY(-50%) scaleX(1);
+    }
+    48% {
+      left: calc(100% - 3.25rem);
+      transform: translateY(-50%) scaleX(1);
+    }
+    52% {
+      left: calc(100% - 3.25rem);
+      transform: translateY(-50%) scaleX(-1);
+    }
+    98% {
+      left: 0.5rem;
+      transform: translateY(-50%) scaleX(-1);
+    }
+    100% {
+      left: 0.5rem;
+      transform: translateY(-50%) scaleX(1);
+    }
+  }
+
+  @keyframes quria-service-ticker {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes quria-mascot-package-bounce {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-1px) rotate(-3deg);
+    }
+  }
+
+  @keyframes quria-mascot-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1.5px);
+    }
+  }
+
+  @keyframes quria-mascot-shadow {
+    0%,
+    100% {
+      transform: translateX(-50%) scale(1);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateX(-50%) scale(0.85);
+      opacity: 0.32;
+    }
+  }
+
+  @keyframes quria-mascot-step {
+    0%,
+    100% {
+      transform: rotate(-5deg);
+    }
+    50% {
+      transform: rotate(5deg);
+    }
+  }
+
+  @keyframes quria-mascot-tail {
+    0%,
+    100% {
+      transform: rotate(-8deg);
+    }
+    50% {
+      transform: rotate(10deg);
+    }
+  }
+
+  @keyframes quria-mascot-tail-tip {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(1px, -1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quria-mascot-walker,
+    .quria-mascot-body,
+    .quria-mascot-shadow,
+    .quria-mascot-legs,
+    .quria-mascot-package,
+    .quria-mascot-tail,
+    .quria-mascot-tail-tip,
+    .quria-mascot-ticker {
+      animation: none;
+    }
+
+    .quria-mascot-walker {
+      left: 45%;
+      transform: translateY(-50%);
+    }
+  }
+}
